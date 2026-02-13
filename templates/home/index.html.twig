@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Services de l'Hôtel{% endblock %}
+
+{% block body %}
+<div class="row mb-5">
+    <div class="col-12 text-center">
+        <h1 class="display-4 mb-3">Bienvenue à notre Hôtel</h1>
+        <p class="lead text-muted">Découvrez nos services premium et réservez vos créneaux en quelques clics</p>
+    </div>
+</div>
+
+{% if not app.user %}
+<div class="row mb-5">
+    <div class="col-md-8 mx-auto">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle fs-4"></i>
+            <h5 class="mt-2">Vous devez être connecté pour réserver</h5>
+            <p class="mb-3">Créez un compte gratuitement ou connectez-vous pour accéder à nos services</p>
+            <div class="d-flex gap-2 justify-content-center">
+                <a href="{{ path('app_register') }}" class="btn btn-primary">
+                    <i class="bi bi-person-plus"></i> Créer un compte
+                </a>
+                <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="bi bi-star-fill text-warning"></i> Nos Services
+        </h2>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for service in services %}
+    <div class="col-md-6 col-lg-3">
+        <div class="card service-card">
+            <div class="card-body text-center">
+                <div class="service-icon mb-3">
+                    {% if service.slug == 'spa' %}
+                        <i class="bi bi-droplet-fill"></i>
+                    {% elseif service.slug == 'massage' %}
+                        <i class="bi bi-hand-index-thumb"></i>
+                    {% elseif service.slug == 'salle-de-sport' %}
+                        <i class="bi bi-person-arms-up"></i>
+                    {% elseif service.slug == 'espace-detente' %}
+                        <i class="bi bi-cup-hot-fill"></i>
+                    {% else %}
+                        <i class="bi bi-gem"></i>
+                    {% endif %}
+                </div>
+                <h5 class="card-title">{{ service.name }}</h5>
+                <p class="card-text text-muted">{{ service.description ?? 'Profitez de notre ' ~ service.name|lower ~ ' de qualité supérieure.' }}</p>
+                <a href="{{ path('calendar_today', {service: service.slug}) }}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-calendar3"></i> Voir les disponibilités
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-warning text-center">
+            <i class="bi bi-exclamation-triangle"></i>
+            Aucun service disponible pour le moment.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title mb-4">
+                    <i class="bi bi-info-circle text-primary"></i> Informations pratiques
+                </h3>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <h6><i class="bi bi-clock"></i> Horaires</h6>
+                        <p class="mb-0">Lundi - Samedi</p>
+                        <p class="mb-0">08h00 - 19h00</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6><i class="bi bi-hourglass-split"></i> Durée</h6>
+                        <p class="mb-0">Minimum : 30 minutes</p>
+                        <p class="mb-0">Maximum : 4 heures</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h6><i class="bi bi-calendar-check"></i> Créneaux</h6>
+                        <p class="mb-0">Réservation par tranches</p>
+                        <p class="mb-0">de 30 minutes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if app.user %}
+<div class="row mt-5">
+    <div class="col-12 text-center">
+        <h3 class="mb-4">Prêt à réserver ?</h3>
+        <a href="{{ path('reservation_new') }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-calendar-plus"></i> Créer une réservation
+        </a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
