@@ -44,21 +44,11 @@
         <div class="card service-card">
             <div class="card-body text-center">
                 <div class="service-icon mb-3">
-                    {% if service.slug == 'spa' %}
-                        <i class="bi bi-droplet-fill"></i>
-                    {% elseif service.slug == 'massage' %}
-                        <i class="bi bi-hand-index-thumb"></i>
-                    {% elseif service.slug == 'salle-de-sport' %}
-                        <i class="bi bi-person-arms-up"></i>
-                    {% elseif service.slug == 'espace-detente' %}
-                        <i class="bi bi-cup-hot-fill"></i>
-                    {% else %}
-                        <i class="bi bi-gem"></i>
-                    {% endif %}
+                    <i class="bi bi-gem"></i>
                 </div>
                 <h5 class="card-title">{{ service.name }}</h5>
                 <p class="card-text text-muted">{{ service.description ?? 'Profitez de notre ' ~ service.name|lower ~ ' de qualité supérieure.' }}</p>
-                <a href="{{ path('calendar_today', {service: service.slug}) }}" class="btn btn-primary btn-sm">
+                <a href="{{ path('app_calendar') }}" class="btn btn-primary btn-sm">
                     <i class="bi bi-calendar3"></i> Voir les disponibilités
                 </a>
             </div>
@@ -107,7 +97,7 @@
 <div class="row mt-5">
     <div class="col-12 text-center">
         <h3 class="mb-4">Prêt à réserver ?</h3>
-        <a href="{{ path('reservation_new') }}" class="btn btn-primary btn-lg">
+        <a href="{{ path('app_calendar') }}" class="btn btn-primary btn-lg">
             <i class="bi bi-calendar-plus"></i> Créer une réservation
         </a>
     </div>

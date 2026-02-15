@@ -7,7 +7,6 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\String\Slugger\AsciiSlugger;
 
 #[ORM\Entity(repositoryClass: ServiceRepository::class)]
 class Service
@@ -23,8 +22,9 @@ class Service
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
-    #[ORM\Column(length: 100, unique: true)]
-    private ?string $slug = null;
+    // SUPPRIMÉ : le champ slug
+    // #[ORM\Column(length: 100, unique: true)]
+    // private ?string $slug = null;
 
     #[ORM\OneToMany(mappedBy: 'service', targetEntity: Reservation::class, orphanRemoval: true)]
     private Collection $reservations;
@@ -48,11 +48,11 @@ class Service
     {
         $this->name = $name;
         
-        // Auto-generate slug
-        if ($this->slug === null) {
-            $slugger = new AsciiSlugger();
-            $this->slug = strtolower($slugger->slug($name));
-        }
+        // SUPPRIMÉ : la génération automatique du slug
+        // if ($this->slug === null) {
+        //     $slugger = new AsciiSlugger();
+        //     $this->slug = strtolower($slugger->slug($name));
+        // }
 
         return $this;
     }
@@ -69,17 +69,17 @@ class Service
         return $this;
     }
 
-    public function getSlug(): ?string
-    {
-        return $this->slug;
-    }
+    // SUPPRIMÉ : les getters/setters pour slug
+    // public function getSlug(): ?string
+    // {
+    //     return $this->slug;
+    // }
 
-    public function setSlug(string $slug): static
-    {
-        $this->slug = $slug;
-
-        return $this;
-    }
+    // public function setSlug(string $slug): static
+    // {
+    //     $this->slug = $slug;
+    //     return $this;
+    // }
 
     /**
      * @return Collection<int, Reservation>

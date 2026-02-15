@@ -4,6 +4,16 @@ framework:
     handle_all_throwables: true
     php_errors:
         log: true
+    
+    # Ajoutez cette section pour activer les sessions
+    session:
+        handler_id: null
+        cookie_secure: auto
+        cookie_samesite: lax
+        storage_factory_id: session.storage.factory.native
+    
+    # Pour les formulaires avec CSRF
+    csrf_protection: true
 
 when@test:
     framework:
